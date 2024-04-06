@@ -16,99 +16,31 @@ _Note: Anyone can review, make suggestions, and modify this AXIS Cypress wiki fo
 # check versions of
 # installed tools
 #---------------------
-
-
 git --version
-
-
 -> 2.24.3 or higher
-
-
 node --version
-
-
 -> 16.4 or higher
-
-
-
-
-
-
 #---------------------
-
-
-# clone github
-
-
+# clone GitHub
 #---------------------
-
-
 mkdir ~/cypressBranch
-
-
 cd ~/cypressBranch
-
-
 git clone https://github.com/sacdev/eos.git
-
-
 cd ~/cypressBranch/eos
-
-
 git checkout cypress
-
-
 cd ~/cypressBranch/eos/cypress/test
-
-
 npm install
-
-
-
-
-
-
 #---------------------
-
-
 # create commands
-
-
 #---------------------
-
-
-Create new files in folder where your path has (in this example,"~/bin")
-
-
+Create new files in the folder where your path has (in this example,"~/bin")
 type contents (without leading space)
-
-
 make command files executable according to your OS
-
-
 #---------------------
-
-
-
-
-
-
-(unix, mac user)
-
-
+(Unix, mac user)
 ~/bin/axis-dev.open
-
-
-
-
-
-
 #! /bin/bash
-
-
 cd ~/cypressBranch/eos/cypress/test
-
-
 npx cypress open --browser=chrome --config-file cypress.axis-dev.json
 
 
