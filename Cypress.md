@@ -1,7 +1,6 @@
 _Note: Anyone can review, make suggestions and modify this AXIS Cypress wiki for improvement._
 
 <h2 id="contents"> Table of Contents</h2>
-1. <a href="#setup">AXIS Cypress setup steps:</a><br>
 2. <a href="#fixture">Data-driven testing with the AXIS develop environment test level accounts:</a><br>
 3. <a href="#issue">How to create an AXIS Cypress Issue:</a><br>
 4. <a href="#pr">How to create a pull reqeust (PR) for the AXIS Cypress issue:</a><br>
@@ -12,66 +11,7 @@ _Note: Anyone can review, make suggestions and modify this AXIS Cypress wiki for
 9. <a href="#querySelector"> Finding elements using querySelectorAll (tip shared by Lino Galido) </a><br>
 
 <br>
-<h2 id="setup"> AXIS Cypress setup steps:</h2>
 
-<code>
-<pre>#---------------------
-# check versions of
-# installed tools
-#---------------------
-git --version
--> 2.24.3 or higher
-node --version
--> 16.4 or higher
-
-#---------------------
-# clone github
-#---------------------
-mkdir ~/cypressBranch
-cd ~/cypressBranch
-git clone https://github.com/sacdev/eos.git
-cd ~/cypressBranch/eos
-git checkout cypress
-cd ~/cypressBranch/eos/cypress/test
-npm install
-
-#---------------------
-# create commands
-#---------------------
-Create new files in folder where your path has (in this example,"~/bin")
-type contents (without leading space)
-make command files executable according to your OS
-#---------------------
-
-(unix, mac user)
-~/bin/axis-dev.open
-
-#! /bin/bash
-cd ~/cypressBranch/eos/cypress/test
-npx cypress open --browser=chrome --config-file cypress.axis-dev.json
-
-~/bin/axis-dev.run
-
-#! /bin/bash
-cd ~/cypressBranch/eos/cypress/test
-npx cypress run --browser=chrome --spec "integration/axis/$1-*.js"
-
-(windows powershell user)
-~/bin/axis-dev.open.bat
-
-cd /Users/YOURID/cypressBranch/eos/cypress/test
-npx cypress open --browser=chrome --config-file cypress.axis-dev.json
-
-~/bin/axis-dev.run.bat
-
-cd /Users/YOURID/cypressBranch/eos/cypress/test
-npx cypress run --browser=chrome --spec "integration/axis/$1-*.js"
-
-
-
-
-</pre>
-</code>
 
 <h2 id="fixture"> Data-driven testing with the AXIS develop environment test level accounts:</h2>
 AXIS test level accounts **users-develop.json** fixtures file in cypress/test/cypress/fixtures folder: <br>
